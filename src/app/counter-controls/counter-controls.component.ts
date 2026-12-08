@@ -1,6 +1,8 @@
 import { Component } from '@angular/core';
 
 import { CounterService } from '../counter.service';
+import { Store } from '@ngrx/store';
+import { CounterActions } from '../store/action-types';
 
 @Component({
   selector: 'app-counter-controls',
@@ -9,13 +11,16 @@ import { CounterService } from '../counter.service';
   standalone: true,
 })
 export class CounterControlsComponent {
-  constructor(private counterService: CounterService) {}
-
+  // constructor(private counterService: CounterService) {}
   increment() {
-    this.counterService.increment();
+    // this.counterService.increment();
+    //component dispatch the action
+    this.store.dispatch(CounterActions.increment({ val: 2 }));
+  }
+  decrement() {
+    // this.counterService.decrement();
+    this.store.dispatch(CounterActions.decrement({ val: 2 }));
   }
 
-  decrement() {
-    this.counterService.decrement();
-  }
+  constructor(private store: Store<{ counter: number }>) {}
 }
