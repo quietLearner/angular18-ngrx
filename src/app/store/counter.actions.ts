@@ -1,4 +1,4 @@
-import { Action, createAction, props } from '@ngrx/store';
+import { createAction, props } from '@ngrx/store';
 
 // step 2, reducer listen to actions
 /*
@@ -19,16 +19,16 @@ export const increment = createAction(
   props<{ val: number }>(),
 );
 
-// export const decrement = createAction(
-//   '[Counter] Decrement',
-//   props<{ val: number }>(),
-// );
+export const decrement = createAction(
+  '[Counter] Decrement',
+  props<{ val: number }>(),
+);
 
-export const DECREMENT = '[Counter] Decrement';
+// export const DECREMENT = '[Counter] Decrement';
 
-export class DecrementAction implements Action {
-  readonly type = DECREMENT;
-  constructor(public value: number) {}
-}
+// export class DecrementAction implements Action {
+//   readonly type = DECREMENT;
+//   constructor(public value: number) {}
+// }
 
-export type CounterAction = ReturnType<typeof increment> | DecrementAction;
+// export type CounterAction = ReturnType<typeof increment> | DecrementAction;

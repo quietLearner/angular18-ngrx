@@ -2,7 +2,6 @@ import { Component } from '@angular/core';
 
 import { CounterService } from '../counter.service';
 import { Store } from '@ngrx/store';
-import { DecrementAction } from '../store/counter.actions';
 import { CounterActions } from '../store/action-types';
 
 @Component({
@@ -20,7 +19,7 @@ export class CounterControlsComponent {
   }
   decrement() {
     // this.counterService.decrement();
-    this.store.dispatch(new CounterActions.DecrementAction(2));
+    this.store.dispatch(CounterActions.decrement({ val: 2 }));
   }
 
   constructor(private store: Store<{ counter: number }>) {}

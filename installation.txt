@@ -38,3 +38,5 @@ ng g c tasks/task
 ng g c tasks/new-task --skip-tests
 
 ng add @ngrx/store
+
+ng add @ngrx/effects

@@ -3,14 +3,16 @@ import { bootstrapApplication } from '@angular/platform-browser';
 import { AppComponent } from './app/app.component';
 import { provideStore } from '@ngrx/store';
 import { counterReducer } from './app/store/counter.reducer';
-import { CounterAction } from './app/store/counter.actions';
+import { provideEffects } from '@ngrx/effects';
+import { CounterEffects } from './app/store/counter.effects';
 
 bootstrapApplication(AppComponent, {
   providers: [
-    provideStore<{ counter: number }, CounterAction>({
+    provideStore({
       counter: counterReducer, // key:   reducer that manages this state
       // counter is the state property managed by this reducer.
     }),
+    provideEffects([CounterEffects]),
   ], //ngrx store
 });
 
