@@ -1,17 +1,28 @@
 // first step, create reducer
+/*
+in main.ts
 
-import { createReducer, on } from '@ngrx/store';
+we link reducer with store
+    provideStore({
+      counter: counterReducer, // key:   reducer that manages this state
+    }),
+*/
+
+import { Action } from '@ngrx/store';
 import { CounterActions } from './action-types';
+import { CounterAction } from './counter.actions';
 
 const initialState = 0;
 
-export const counterReducer = createReducer(
-  initialState,
-  on(CounterActions.increment, (state, action) => state + action.val),
-  on(CounterActions.decrement, (state, action) => state - action.val),
-);
-
 //old way to create reducer
-// export function counterReducer(state = initialState) {
-//   return state;
-// }
+export function counterReducer(
+  state = initialState,
+  action: CounterAction | Action,
+) {
+  if (action.type === CounterActions.increment.type) {
+    return state + (action as ReturnType<typeof CounterActions.increment>).val;
+  } else if (action.type === CounterActions.DECREMENT) {
+    return state - (action as CounterActions.DecrementAction).value;
+  }
+  return state;
+}
