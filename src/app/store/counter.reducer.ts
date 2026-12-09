@@ -17,6 +17,7 @@ export const counterReducer = createReducer(
   initialState,
   on(CounterActions.increment, (state, action) => state + action.val),
   on(CounterActions.decrement, (state, action) => state - action.val),
+  on(CounterActions.set, (state, action) => action.val),
 );
 
 //old way to create reducer

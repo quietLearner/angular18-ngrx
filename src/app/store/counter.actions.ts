@@ -24,6 +24,12 @@ export const decrement = createAction(
   props<{ val: number }>(),
 );
 
+// get initial value from localstorage
+export const init = createAction('[Counter] Init');
+
+// this action is interface
+export const set = createAction('[Counter] Set', props<{ val: number }>());
+
 // export const DECREMENT = '[Counter] Decrement';
 
 // export class DecrementAction implements Action {
